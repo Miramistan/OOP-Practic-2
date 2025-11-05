@@ -3,8 +3,8 @@ from bs4 import BeautifulSoup
 import bs4
 import time
 
-cities = {}
-floors = {}
+cities_dict = {}
+floors_dict = {}
 
 t1 = time.time()
 with open('address.csv', mode='r') as infile:
@@ -12,27 +12,27 @@ with open('address.csv', mode='r') as infile:
     for row in reader:
         city = row[0]
         floor = row[3]
-        if city in cities.keys():
-            cities[city] += 1
+        if city in cities_dict.keys():
+            cities_dict[city] += 1
         else:
-            cities[city] = 1
+            cities_dict[city] = 1
 
-        if floor in floors.keys():
-            floors[floor] += 1
+        if floor in floors_dict.keys():
+            floors_dict[floor] += 1
         else:
-            floors[floor] = 1
+            floors_dict[floor] = 1
 t2 = time.time()
-cities.pop('city')
-floors.pop('floor')
-for city in cities.keys():
-    print(city, cities[city])
-for floor in floors.keys():
-    print(floor, floors[floor])
+cities_dict.pop('city')
+floors_dict.pop('floor')
+for city in cities_dict.keys():
+    print(city, cities_dict[city])
+for floor in floors_dict.keys():
+    print(floor, floors_dict[floor])
 
-cities = {}
-floors = {}
+cities_dict = {}
+floors_dict = {}
 
-t5 = time.time()
+t3 = time.time()
 with open("address.xml", mode='r') as infile:
     reader = infile.read().split('\n')
     for row in reader:
@@ -42,20 +42,20 @@ with open("address.xml", mode='r') as infile:
             city = row[city_index + 6 : row.find('"', city_index + 6)]
             floor = row[floor_index + 7 : row.find('"', floor_index + 7)]
 
-            if city in cities.keys():
-                cities[city] += 1
+            if city in cities_dict.keys():
+                cities_dict[city] += 1
             else:
-                cities[city] = 1
+                cities_dict[city] = 1
 
-            if floor in floors.keys():
-                floors[floor] += 1
+            if floor in floors_dict.keys():
+                floors_dict[floor] += 1
             else:
-                floors[floor] = 1
-t6 = time.time()
+                floors_dict[floor] = 1
+t4 = time.time()
 
-for city in cities.keys():
-    print(city, cities[city])
-for floor in floors.keys():
-    print(floor, floors[floor])
+for city in cities_dict.keys():
+    print(city, cities_dict[city])
+for floor in floors_dict.keys():
+    print(floor, floors_dict[floor])
 
-print(t2 - t1, t6 - t5)
+print(t2 - t1, t4 - t3)
