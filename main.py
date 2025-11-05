@@ -39,8 +39,8 @@ with open("address.xml", mode='r') as infile:
         city_index = row.find('city')
         floor_index = row.find('floor')
         if city_index != -1:
-            city = row[city_index + 6 : row.find('"', city_index + 6)]
-            floor = row[floor_index + 7 : row.find('"', floor_index + 7)]
+            city = row[city_index + len('city="') : row.find('"', city_index + len('city="'))]
+            floor = row[floor_index + len('floor="') : row.find('"', floor_index + len('floor="'))]
 
             if city in cities_dict.keys():
                 cities_dict[city] += 1
