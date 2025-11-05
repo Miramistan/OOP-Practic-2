@@ -1,6 +1,4 @@
 import csv
-from bs4 import BeautifulSoup
-import bs4
 import time
 
 cities_dict = {}
@@ -22,8 +20,10 @@ with open('address.csv', mode='r') as infile:
         else:
             floors_dict[floor] = 1
 t2 = time.time()
+
 cities_dict.pop('city')
 floors_dict.pop('floor')
+
 for city in cities_dict.keys():
     print(city, cities_dict[city])
 for floor in floors_dict.keys():
