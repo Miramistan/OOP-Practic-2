@@ -1,61 +1,31 @@
-import csv
-import time
+from function_parsing import parsing_file
 
-cities_dict = {}
-floors_dict = {}
+path = ''
 
-t1 = time.time()
-with open('address.csv', mode='r') as infile:
-    reader = csv.reader(infile, delimiter=';')
-    for row in reader:
-        city = row[0]
-        floor = row[3]
-        if city in cities_dict.keys():
-            cities_dict[city] += 1
-        else:
-            cities_dict[city] = 1
+while path.casefold() != 'exit':
 
-        if floor in floors_dict.keys():
-            floors_dict[floor] += 1
-        else:
-            floors_dict[floor] = 1
-t2 = time.time()
+    print("Enter path to file with extension of xml or csv")
+    print("To leave enter 'exit'")
+    path = str(input())
 
-cities_dict.pop('city')
-floors_dict.pop('floor')
+    if path.casefold() == 'exit':
+        continue
 
-for city in cities_dict.keys():
-    print(city, cities_dict[city])
-for floor in floors_dict.keys():
-    print(floor, floors_dict[floor])
+    parsed_data = parsing_file(path)
 
-cities_dict = {}
-floors_dict = {}
+    if parsed_data is None:
+        print("Invalid path to file")
+        continue
 
-t3 = time.time()
-with open("address.xml", mode='r') as infile:
-    reader = infile.read().split('\n')
-    for row in reader:
-        city_index = row.find('city')
-        floor_index = row.find('floor')
-        if city_index != -1:
-            city = row[city_index + len('city="') : row.find('"', city_index + len('city="'))]
-            floor = row[floor_index + len('floor="') : row.find('"', floor_index + len('floor="'))]
+    cities_dict = parsed_data["cities"]
+    floors_dict = parsed_data["floors"]
+    time = parsed_data["time"]
 
-            if city in cities_dict.keys():
-                cities_dict[city] += 1
-            else:
-                cities_dict[city] = 1
+    for city in cities_dict.keys():
+        print(city, cities_dict[city])
+    for floor in floors_dict.keys():
+        print(floor, floors_dict[floor])
 
-            if floor in floors_dict.keys():
-                floors_dict[floor] += 1
-            else:
-                floors_dict[floor] = 1
-t4 = time.time()
+    print(time)
 
-for city in cities_dict.keys():
-    print(city, cities_dict[city])
-for floor in floors_dict.keys():
-    print(floor, floors_dict[floor])
-
-print(t2 - t1, t4 - t3)
+print("Program terminated")
