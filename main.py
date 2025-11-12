@@ -1,4 +1,4 @@
-from function_parsing import parsing_file
+from class_file import File, XMLFile, CSVFile
 
 path = ''
 
@@ -11,10 +11,14 @@ while path.casefold() != 'exit':
     if path.casefold() == 'exit':
         continue
 
-    parsed_data = parsing_file(path)
+    file_to_parse = File(path)
 
-    if parsed_data is None:
-        print("Invalid path to file")
+    if not file_to_parse.is_extension_supported():
+        print("Extension not supported")
+        continue
+
+    if not file_to_parse.is_path_valid():
+        print("Incorrect path to file")
         continue
 
     cities_dict = parsed_data["cities"]

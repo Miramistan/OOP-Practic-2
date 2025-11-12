@@ -6,6 +6,17 @@ class File:
         self.path = path
         self.cities_dict = {}
         self.floors_dict = {}
+        self.supported_extensions = ['xml', 'csv']
+
+    def is_extension_supported(self):
+        return self.get_extension() in self.supported_extensions
+
+    def is_path_valid(self):
+        try:
+            open(self.path, mode='r')
+            return 1
+        except IOError:
+            return 0
 
     def get_extension(self):
         return self.path[-3:]
