@@ -21,14 +21,19 @@ while path.casefold() != 'exit':
         print("Incorrect path to file")
         continue
 
-    cities_dict = parsed_data["cities"]
-    floors_dict = parsed_data["floors"]
-    time = parsed_data["time"]
+    if file_to_parse.get_extension() == 'xml':
+        file_to_parse = XMLFile(path)
+    if file_to_parse.get_extension() == 'csv':
+        file_to_parse = CSVFile(path)
 
-    for city in cities_dict.keys():
-        print(city, cities_dict[city])
-    for floor in floors_dict.keys():
-        print(floor, floors_dict[floor])
+    time = file_to_parse.read()
+    cities = file_to_parse.get_cities()
+    floors = file_to_parse.get_floors()
+
+    for city in cities.keys():
+        print(city, cities[city])
+    for floor in floors.keys():
+        print(floor, floors[floor])
 
     print(time)
 
