@@ -4,8 +4,8 @@ import time
 class File:
     def __init__(self, path):
         self.path = path
-        self.cities_dict = {}
         self.floors_dict = {}
+        self.rows_dict = {}
         self.supported_extensions = ['xml', 'csv']
 
     def is_extension_supported(self):
@@ -24,14 +24,11 @@ class File:
     def get_floors(self):
         return self.floors_dict
 
-    def get_cities(self):
-        return self.cities_dict
-
-    def read(self):
-        pass
+    def get_copies(self):
+        return self.rows_dict
 
 class CSVFile(File):
-    def read(self):
+    def parse_floors(self):
 
         start_time = time.time()
 
@@ -41,15 +38,8 @@ class CSVFile(File):
 
                 # Structure of row is as followed:
                 # [city, street, house, floor]
-                # So at index 0 is city, at index 3 is floor.
-                city = row[0]
+                # So at index 3 is floor.
                 floor = row[3]
-
-                # Check if we have key 'city' in dictionary 'cities_dict'
-                if city in self.cities_dict.keys():
-                    self.cities_dict[city] += 1  # We have so just add 1 to count
-                else:
-                    self.cities_dict[city] = 1  # We haven't so we create key 'city' with value '1'
 
                 # Check if we have key 'floor' in dictionary 'floor_dict'
                 if floor in self.floors_dict.keys():
@@ -61,8 +51,27 @@ class CSVFile(File):
 
         return end_time - start_time
 
+    def parse_copies(self):
+
+        start_time = time.time()
+
+        with open(self.path, mode='r') as infile:
+            reader = csv.reader(infile, delimiter=';')
+            for row in reader:
+
+                hashable_row = " ".join(row)
+                # Check if we have key 'row' in dictionary 'rows_dict'
+                if hashable_row in self.rows_dict.keys():
+                    self.rows_dict[hashable_row] += 1  # We have so just add 1 to count
+                else:
+                    self.rows_dict[hashable_row] = 1  # We haven't so we create key 'row' with value '1'
+
+        end_time = time.time()
+
+        return end_time - start_time
+
 class XMLFile(File):
-    def read(self):
+    def parse_floors(self):
 
         start_time = time.time()
 
@@ -80,20 +89,31 @@ class XMLFile(File):
                     # As we have data in row looks like 'label="data"'
                     # We want to add length of the label's word to the indices
                     # Then take piece of the row start from these indices to next '"'
-                    city = row[city_index + len('city="'): row.find('"', city_index + len('city="'))]
                     floor = row[floor_index + len('floor="'): row.find('"', floor_index + len('floor="'))]
-
-                    # Check if we have key 'city' in dictionary 'cities_dict'
-                    if city in self.cities_dict.keys():
-                        self.cities_dict[city] += 1  # We have so just add 1 to count
-                    else:
-                        self.cities_dict[city] = 1  # We haven't so we create key 'city' with value '1'
 
                     # Check if we have key 'floor' in dictionary 'floor_dict'
                     if floor in self.floors_dict.keys():
                         self.floors_dict[floor] += 1  # We have so just add 1 to count
                     else:
                         self.floors_dict[floor] = 1  # We haven't so we create key 'floor' with value '1'
+
+        end_time = time.time()
+
+        return end_time - start_time
+
+    def parse_copies(self):
+
+        start_time = time.time()
+
+        with open(self.path, mode='r') as infile:
+            reader = infile.read().split('\n')
+            for row in reader:
+
+                # Check if we have key 'row' in dictionary 'rows_dict'
+                if row in self.rows_dict.keys():
+                    self.rows_dict[row] += 1  # We have so just add 1 to count
+                else:
+                    self.rows_dict[row] = 1  # We haven't so we create key 'row' with value '1'
 
         end_time = time.time()
 
