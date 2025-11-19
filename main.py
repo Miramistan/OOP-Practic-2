@@ -26,15 +26,17 @@ while path.casefold() != 'exit':
     if file_to_parse.get_extension() == 'csv':
         file_to_parse = CSVFile(path)
 
-    time = file_to_parse.read()
-    cities = file_to_parse.get_cities()
+    time_floors = file_to_parse.parse_floors()
     floors = file_to_parse.get_floors()
+    time_copies = file_to_parse.parse_copies()
+    copies = file_to_parse.get_copies()
 
-    for city in cities.keys():
-        print(city, cities[city])
     for floor in floors.keys():
         print(floor, floors[floor])
+    for copy in copies.keys():
+        if copies[copy] > 1:
+            print(f"{copy}, count: {copies[copy]}")
 
-    print(time)
+    print(f"time for floors: {time_floors}, time for copies: {time_copies}")
 
 print("Program terminated")
